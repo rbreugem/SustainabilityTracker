@@ -1,0 +1,18 @@
+# Ignore local env files containing secrets
+.env
+.env.local
+.env.*.local
+
+# OS files
+Thumbs.db
+.DS_Store
+
+# VS Code
+.vscode/
+
+# Python
+__pycache__/
+*.py[cod]
+
+# Node
+node_modules/
