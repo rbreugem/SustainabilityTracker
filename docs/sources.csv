@@ -1,0 +1,7 @@
+company_name,domain,ir_url,edgar_cik,lei,isin,country_code,national_registry_id,preferred_language,notes
+Apple Inc.,apple.com,https://investor.apple.com/,0000320193,,,,US,,en,US tech; ESG and environmental progress reports available
+Microsoft Corp.,microsoft.com,https://www.microsoft.com/en-us/investor,0000789019,,,,US,,en,US tech; sustainability reports and 10-K filings
+Unilever PLC,unilever.com,https://www.unilever.com/investor-relations/,000217410,,,,GB,,en,UK/Netherlands CPG; detailed sustainability reporting
+Nestlé S.A.,nestle.com,https://www.nestle.com/investors,0000075002,,,,CH,,en,Switzerland; multi-language sustainability reports; European regulatory filings
+Tesla, Inc.,tesla.com,https://ir.tesla.com/,0001318605,,,,US,,en,US automotive; impact reports and 10-K filings
+ASML Holding N.V.,asml.com,https://www.asml.com/investors,,,,,NL,,en,Dutch issuer; regulated information via AFM OAM; sustainability and annual reports on IR site
