@@ -6,107 +6,107 @@ Notes on estimates
 - Estimates are intentionally conservative for an MVP prototype. Units: days (1 day = 8 hours). Adjust as team velocity becomes clearer. Tasks are written to be small and reviewable; larger items are split into sub-tasks where useful.
 
 Sprint 0 — Repo scaffold, policy & seed data (1 week)
-- T0.1 Repo scaffold & README (0.5d)
+- [ ] T0.1 Repo scaffold & README (0.5d)
   - Create repository layout: services/backend, services/worker, web/, infra/, docs/, tests/.
   - Add README with quick start and architecture overview snippets from `docs/technical-design.md`.
   - Acceptance: repo has README and skeleton directories.
 
-- T0.2 Basic CI (1.0d)
+ - [x] T0.2 Basic CI (1.0d)
   - Add GitHub Actions: run lint, format, unit tests on PR; add a gated nightly job for heavier integration tests.
   - Acceptance: PR triggers CI; failing tests block merge.
   - Status: Completed
 
-- T0.3 Dev environment, secrets guidance & .env.example (0.5d)
+ - [ ] T0.3 Dev environment, secrets guidance & .env.example (0.5d)
   - Add `.env.example`, `docker-compose.dev.yml` for local components (Postgres, MinIO, Redis), and a short doc on secret handling (use OS/secret manager in CI).
   - Acceptance: developer can bring up core services locally.
 
-- T0.4 Seed sources CSV + sample data (0.5d)
+ - [ ] T0.4 Seed sources CSV + sample data (0.5d)
   - Add `docs/sources.csv` template and populate with 5 example competitors (IR URL, EDGAR ID, preferred language, notes).
   - Acceptance: CSV template exists and can be imported by onboarding flows.
 
 Sprint 1 — Core infra, auth, storage, and ingestion plumbing (2-3 weeks)
-- T1.1 Postgres schema + DB migrations (1.0d)
+- [ ] T1.1 Postgres schema + DB migrations (1.0d)
   - Models: Company, SourceDocument, ExtractedClaim, User, AuditLog, Report metadata, ClaimFingerprint.
   - Add migrations (Alembic/Flask-Migrate or equivalent) and DB health endpoint.
   - Acceptance: migrations apply and tests can create/read sample records.
 
-- T1.2 Auth wiring (OIDC) + RBAC basic (2.0d)
+ - [ ] T1.2 Auth wiring (OIDC) + RBAC basic (2.0d)
   - Implement OIDC login flow skeleton (redirect + callback) and local dev fallback (mock auth) for early dev.
   - Implement roles (admin, analyst, reviewer, reader) and middleware enforcement; admin mapping UI for SSO groups.
   - Acceptance: web UI can login (OIDC or mock), and endpoint access enforces roles.
 
-- T1.3 Object store & file metadata plumbing (1.0d)
+ - [ ] T1.3 Object store & file metadata plumbing (1.0d)
   - Integrate S3-compatible object store (MinIO for dev) for raw docs; store keys in `SourceDocument.raw_s3_path` and maintain content-hash and ETag.
   - Acceptance: system can upload & retrieve a test PDF.
 
-- T1.4 Connector family (split into focused sub-tasks)
-  - T1.4a Company IR & PDF fetcher (2.0d): crawl IR pages, extract PDF links, download PDFs with conditional requests and store SourceDocument.
-  - T1.4b Regulatory connectors (EDGAR + UK NSM + initial EU OAMs) (3.0d total, can split):
-    - T1.4b.1 EDGAR (US SEC): fetch new filings by CIK; download primary documents; parse filing metadata.
-    - T1.4b.2 UK NSM (FCA National Storage Mechanism): ingest regulated information (annual reports, RNS-linked docs).
-    - T1.4b.3 Germany OAM (Bundesanzeiger/Unternehmensregister): fetch ESEF/regulated disclosures.
-    - T1.4b.4 Netherlands OAM (AFM OAM – Storage of Regulated Information): ingest regulated disclosures for Dutch issuers.
+ - [ ] T1.4 Connector family (split into focused sub-tasks)
+  - [ ] T1.4a Company IR & PDF fetcher (2.0d): crawl IR pages, extract PDF links, download PDFs with conditional requests and store SourceDocument.
+  - [ ] T1.4b Regulatory connectors (EDGAR + UK NSM + initial EU OAMs) (3.0d total, can split):
+    - [ ] T1.4b.1 EDGAR (US SEC): fetch new filings by CIK; download primary documents; parse filing metadata.
+    - [ ] T1.4b.2 UK NSM (FCA National Storage Mechanism): ingest regulated information (annual reports, RNS-linked docs).
+    - [ ] T1.4b.3 Germany OAM (Bundesanzeiger/Unternehmensregister): fetch ESEF/regulated disclosures.
+    - [ ] T1.4b.4 Netherlands OAM (AFM OAM – Storage of Regulated Information): ingest regulated disclosures for Dutch issuers.
     - Note: Respect each registry's rate limits/robots and include descriptive User-Agent; add feature flags per source.
-  - T1.4c News & RSS connector (1.5d): ingest RSS feeds and use NewsAPI/GDELT where available; dedupe by content hash.
-  - T1.4d NGO & standards feed connector (1.0d): periodic fetch of CDP/GRI/standards publications.
-  - T1.4e Social media connector (1.5d, optional MVP): prioritized account monitoring via X/Twitter API for verified accounts; treat as low trust and require corroboration.
+  - [ ] T1.4c News & RSS connector (1.5d): ingest RSS feeds and use NewsAPI/GDELT where available; dedupe by content hash.
+  - [ ] T1.4d NGO & standards feed connector (1.0d): periodic fetch of CDP/GRI/standards publications.
+  - [ ] T1.4e Social media connector (1.5d, optional MVP): prioritized account monitoring via X/Twitter API for verified accounts; treat as low trust and require corroboration.
   - Acceptance: connectors create `SourceDocument` records with provenance and metadata; tests mock sources and verify ingestion. Regulatory connectors are feature-flagged and can be enabled per org; at least one filing per registry is successfully ingested in tests.
 
-- T1.5 Parser & OCR worker (2.0d)
+ - [ ] T1.5 Parser & OCR worker (2.0d)
   - Extract text from PDFs (pdfminer or similar), detect scanned pages and run OCR (Tesseract or cloud OCR), store `parsed_text`, `ocr_confidence`, and page offsets.
   - Acceptance: parsed_text appears on SourceDocument; OCR confidence recorded when OCR used.
 
-- T1.6 Language detection & translation pipeline (1.0d)
+ - [ ] T1.6 Language detection & translation pipeline (1.0d)
   - Detect document language; for non-English create a translated text stored separately (optional in MVP) and record translation confidence in provenance.
   - Acceptance: language tag present and translated_text stored when enabled.
 
 Sprint 2 — Indexing, embeddings, retrieval, extractor, and claim pipeline (2-3 weeks)
-- T2.1 Chunker, fingerprinting & embedding pipeline (2.0d)
+- [ ] T2.1 Chunker, fingerprinting & embedding pipeline (2.0d)
   - Chunk parsed text, compute fingerprints to avoid duplicates, batch embeddings, and upsert to vector DB with chunk metadata.
   - Add batching and backfill support for re-indexing when models change.
 
-- T2.2 Retriever API & RAG prompt assembly (1.5d)
+ - [ ] T2.2 Retriever API & RAG prompt assembly (1.5d)
   - Implement retriever endpoint (top-N search with metadata filters) and RAG prompt assembly utilities.
 
-- T2.3 LLM-based extractor service & schema validation (2.5d)
+ - [ ] T2.3 LLM-based extractor service & schema validation (2.5d)
   - Build extraction service with prompt schema enforcement and JSON schema validator; mockable for tests.
   - Add quick feedback loop for prompt tuning using `docs/claim_examples.md` examples.
 
-- T2.4 Claim upsert, dedupe, and pending workflow (1.5d)
+ - [ ] T2.4 Claim upsert, dedupe, and pending workflow (1.5d)
   - Upsert ExtractedClaim records (dedupe by fingerprint), compute evidence-quality score, queue low-confidence claims for review.
 
-- T2.5 Labeled dataset & test fixtures (1.0d)
+ - [ ] T2.5 Labeled dataset & test fixtures (1.0d)
   - Export examples from `docs/claim_examples.md` as JSONL/CSV test fixtures for unit tests and model validation (start with 30–50 examples).
 
 Sprint 3 — API, UI, chat, reporting, and RBAC polish (2-3 weeks)
-- T3.1 Core REST API (2.0d)
+- [ ] T3.1 Core REST API (2.0d)
   - Implement endpoints per API contract: companies, documents, claims, reports, chat/query. Include RBAC checks and pagination.
 
-- T3.2 Minimal web UI (React) (3.0d)
+ - [ ] T3.2 Minimal web UI (React) (3.0d)
   - Pages: login, companies list, company detail (claims + evidence list), pending claims review UI, basic chat box for queries.
   - Include quick actions: Verify, Reject, Add note, Create report draft.
 
-- T3.3 Snapshot report generator & templates (2.0d)
+ - [ ] T3.3 Snapshot report generator & templates (2.0d)
   - Implement report job that composes an executive summary (LLM), includes claims and evidence, and produces PDF/PPTX/CSV using a template engine.
   - Add report job queue, preview draft flow, and storage of artifacts.
 
-- T3.4 Onboarding chat flow & seed import (1.5d)
+ - [ ] T3.4 Onboarding chat flow & seed import (1.5d)
   - Implement chat-based onboarding that suggests competitors from a seed list and allows CSV import of `docs/sources.csv`.
 
 Sprint 4 — Ops, CI, security, privacy, and scaling (2 weeks)
-- T4.1 Monitoring, logging, and alerting (1.0d)
+- [ ] T4.1 Monitoring, logging, and alerting (1.0d)
   - Add Sentry, Prometheus metrics, dashboards, and alerts for ingestion failures, queue backlogs, and LLM errors.
 
-- T4.2 E2E integration tests & model evaluation harness (2.0d)
+ - [ ] T4.2 E2E integration tests & model evaluation harness (2.0d)
   - Build harness for ingest -> parse -> embed -> extract -> verify flows with staged sample docs; run in CI nightly and produce precision/recall reports.
 
-- T4.3 Security review, secrets & auth hardening (1.5d)
+ - [ ] T4.3 Security review, secrets & auth hardening (1.5d)
   - Enforce secure session handling, refresh token rotation, MFA for admin, secrets in manager, and a brief threat model review.
 
-- T4.4 Data retention, deletion, backup & restore (1.5d)
+ - [ ] T4.4 Data retention, deletion, backup & restore (1.5d)
   - Implement retention policies, ability to delete SourceDocuments/Claims on request, backup schedules for Postgres and object store, and basic restore playbook.
 
-- T4.5 Infra-as-Code & deployment manifests (2.0d)
+ - [ ] T4.5 Infra-as-Code & deployment manifests (2.0d)
   - Add Terraform or cloud templates and k8s manifests (or Helm) for core services, and a deployment README. Include staging and prod overlays.
 
 Optional / Later tasks (post-MVP)
