@@ -14,6 +14,7 @@ Sprint 0 — Repo scaffold, policy & seed data (1 week)
 - T0.2 Basic CI (1.0d)
   - Add GitHub Actions: run lint, format, unit tests on PR; add a gated nightly job for heavier integration tests.
   - Acceptance: PR triggers CI; failing tests block merge.
+  - Status: Completed
 
 - T0.3 Dev environment, secrets guidance & .env.example (0.5d)
   - Add `.env.example`, `docker-compose.dev.yml` for local components (Postgres, MinIO, Redis), and a short doc on secret handling (use OS/secret manager in CI).
@@ -142,8 +143,8 @@ Below is a concise, editable view of progress across the sprints defined in this
 
 - Sprint 0 — Repo scaffold, policy & seed data (1 week)
   - Tasks: 4 (T0.1 → T0.4)
-  - Completed: 0
-  - Progress: 0%  
+  - Completed: 1
+  - Progress: 25%  
   - Notes: Mark individual T0.x items complete as you finish them. Example: `- [x] T0.1 Repo scaffold & README`
 
 - Sprint 1 — Core infra, auth, storage, and ingestion plumbing (2-3 weeks)
