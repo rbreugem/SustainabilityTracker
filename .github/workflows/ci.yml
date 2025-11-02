@@ -58,7 +58,7 @@ jobs:
         run: |
           echo "No integration tests configured yet. Add infra and integration test scripts to run here."
 
-      - name: Example: run pytest (integration)
+      - name: "Example: run pytest (integration)"
         run: |
           pytest -q || true
 
